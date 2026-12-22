@@ -39,7 +39,6 @@ flowchart LR
     G --> H[조회와 CloudTrail 확인]
 ```
 
-<br>
 
 ⑴ 용어 설명
 
@@ -57,10 +56,15 @@ flowchart LR
 | CloudTrail | 누가 언제 어떤 작업을 했는지 남는 AWS의 작업 기록 |
 
 <br>
+<br>
 
 ⑵ 클라우드 ≒ <ins>**잠깐 빌려 쓰는 사무실**</ins>
 
+<br>
+
 ![AWS를 사무실 건물에 비유한 그림](docs/images/aws-office-map.png)
+
+<br>
 
 | 진행 흐름 | 사무실에 비유하면 |
 | --- | --- |
