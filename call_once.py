@@ -1,8 +1,9 @@
 """AI API(Gemini)를 한 번 호출해 상태 코드와 응답 본문 원문을 출력한다.
 
-키는 환경변수 AI_API_KEY 에서만 읽고, 화면이나 파일에 남기지 않는다.
+키는 환경변수 AI_API_KEY 에서 읽고, 없으면 직접 입력받는다. 화면이나 파일에는 남기지 않는다.
 """
 
+import getpass
 import json
 import os
 import sys
@@ -16,8 +17,10 @@ PROMPT = "한 문장으로 자기소개를 써 주세요"
 
 def main() -> int:
     key = os.environ.get("AI_API_KEY", "").strip()
+    if not key and sys.stdin.isatty():
+        key = getpass.getpass("KEY: ").strip()  # 입력한 글자를 화면에 표시하지 않는다
     if not key:
-        print("[오류] 환경변수 AI_API_KEY 가 없습니다.")
+        print("[오류] 환경변수 AI_API_KEY 가 없고, 입력된 키도 없습니다.")
         return 1
 
     request = urllib.request.Request(
